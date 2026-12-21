@@ -72,17 +72,45 @@
     "accountEmail": "1576025821@qq.com"
   },
   "mianbaoduo": {
-    "status": "LOGIN_REQUIRED",
+    "status": "CREATOR_APPLICATION_PENDING_REVIEW",
     "url": "https://mbd.pub/",
-    "oldDomain": "mianbaoduo.com（当前无法访问，已改用 mbd.pub）",
-    "loginMethods": [
-      "微信扫码关注「面包多」公众号",
-      "手机号+短信验证码",
-      "GitHub OAuth",
-      "QQ OAuth",
-      "微博 OAuth"
+    "profileUrl": "https://mbd.pub/o/mcpforge",
+    "oldDomain": "mianbaoduo.com（无法访问，已改用 mbd.pub）",
+    "loginMethod": "微信扫码（已登录，账号为微信用户o8QJ4，已改名 MCPForge）",
+    "profile": {
+      "nickname": "MCPForge",
+      "avatarUploaded": true,
+      "slug": "mcpforge",
+      "slugNote": "个性主页地址只能设置一次，已固定为 mcpforge",
+      "bio": "MCPForge：垂直行业 MCP Server 开发套件，提供飞书/Notion/Salesforce 源码+测试+接入文档，帮开发者快速搭建自己的 MCP 服务。",
+      "publicContact": "邮箱：1576025821@qq.com（购买咨询与售后支持）",
+      "realName": "王帅康"
+    },
+    "creatorApplication": {
+      "submittedAt": "2026-12-21",
+      "fields": {
+        "channel": "GitHub: https://github.com/1576025821 ｜ 产品主页: https://mcpforge.dpdns.org",
+        "direction": "程序，技术类",
+        "promotion": "GitHub、X、V2EX、小红书及独立开发者社区发布技术文章与教程",
+        "lightningSettlement": "申请开通（表单勾选“希望同时申请开通闪电结算”）"
+      },
+      "status": "审核中，结果通过短信通知"
+    },
+    "settlement": {
+      "lightning": "未开通：需在「闪电结算」页提交身份证号+身份证件照（本人证件，Agent 无法代办）并完成支付宝/微信签约",
+      "normal": "普通结算费率 13%，账期 7 天，提现 N+3",
+      "missing": [
+        "支付宝账号（需用户本人提供）",
+        "身份证号/证件照（闪电结算用）"
+      ]
+    },
+    "todo": [
+      "等平台审核结果（短信通知；若账号未绑手机号需先绑定）",
+      "审核通过后创建数字作品「MCPForge 垂直行业 MCP Server 开发套件」¥138，设置自动交付文件",
+      "绑定支付宝账号/完成结算签约",
+      "上架后把作品链接写入本站 checkout 入口"
     ],
-    "note": "登录需用户本人微信扫码或手机验证码，Agent 无法代办；登录后可在后台创建数字作品并自动交付。"
+    "note": "面包多支持数字作品自动交付，无需创作者认证；但开通前需通过创作者审核。"
   },
   "updatedAt": "2026-12-21"
 }
