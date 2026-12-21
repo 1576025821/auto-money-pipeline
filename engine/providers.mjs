@@ -14,6 +14,27 @@ import { fileURLToPath } from 'node:url';
 
 const INTEL_PATH = fileURLToPath(new URL('./intel.json', import.meta.url));
 
+// ---- 加载项目根 .env（幂等：不覆盖已存在的环境变量）----
+// 此前 pipeline 依赖链没有任何模块调用 loadEnv()，导致 DEEPSEEK_API_KEY/
+// DEEPSEEK_BASE_URL(免费额度网关 8790) 未注入，LLM 永远退化 local-rules。
+try {
+  const envPath = fileURLToPath(new URL('../.env', import.meta.url));
+  if (existsSync(envPath)) {
+    for (const rawLine of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+      let line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      if (line.startsWith('export ')) line = line.slice(7).trim();
+      const eq = line.indexOf('=');
+      if (eq === -1) continue;
+      const k = line.slice(0, eq).trim();
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) continue;
+      let v = line.slice(eq + 1).trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+      if (!Object.prototype.hasOwnProperty.call(process.env, k)) process.env[k] = v;
+    }
+  }
+} catch {}
+
 // ---------------- 工具 ----------------
 const env = (k) => (typeof process !== 'undefined' && process.env[k]) || '';
 const has = (k) => Boolean(env(k));
