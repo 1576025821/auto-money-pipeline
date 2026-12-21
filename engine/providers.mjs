@@ -188,7 +188,7 @@ const LLM_BACKENDS = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
       body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } })
-    });
+    }, 180000); // 推理型免费模型首字可能要 30-60s，放宽到 3 分钟
     const data = await res.json();
     return data.choices?.[0]?.message?.content || '';
   },

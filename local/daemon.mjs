@@ -123,7 +123,8 @@ function schedule() {
     await runPipeline();
     schedule();
   }, wait);
-  if (timer.unref) timer.unref();
+  // 注意：不能 unref。unref 会让事件循环为空后进程直接退出，守护进程秒退。
+  // 如需阻止退出可加一个空的 keepalive handle；这里保留默认行为让进程常驻。
 }
 schedule();
 
