@@ -1,36 +1,40 @@
 {
-  "generatedAt": "2026-12-21T02:28:53.391Z",
+  "generatedAt": "2026-12-21T10:18:20.775Z",
   "cycles": 1,
   "intelSource": "搜索=cache，情报库=15 条",
   "siteCount": 1,
   "sites": [
     {
-      "dir": "sites/01-垂直行业-mcp-server-飞书-notion-salesforce-方向",
-      "title": "垂直行业 MCP Server（飞书/Notion/Salesforce 方向）",
-      "score": 25.4,
-      "stage": "awaiting_human_approval",
-      "source": "AIKnow",
-      "payment": "CONFIG_REQUIRED",
-      "publish": "PENDING_HUMAN_APPROVAL"
+      "dir": "sites/01-求职申请定制助手-简历匹配-jd-投递追踪",
+      "title": "求职申请定制助手（简历匹配 JD + 投递追踪）",
+      "score": 21,
+      "stage": "PUBLISHED",
+      "source": "Superframeworks（引用 TrustMRR / Stripe 支付验证数据）",
+      "payment": "LIVE_CNY_AFADIAN",
+      "publish": "PUBLISHED_KEPT",
+      "landingPage": "https://job-match-assistant-79555.app.workbuddy.host/",
+      "checkoutUrl": "https://afdian.com/item/22f19126fd2a11f187e8525400c8052f"
     }
   ],
   "approvals": [
     {
-      "id": "appr-mxwnot1p-zrpj",
+      "id": "appr-mxx4gj4s-t60h",
       "type": "publish",
-      "reason": "对外发布「垂直行业 MCP Server（飞书/Notion/Salesforce 方向）」并注册分发渠道",
+      "reason": "对外发布「求职申请定制助手（简历匹配 JD + 投递追踪）」并注册分发渠道",
       "payload": {
-        "projectId": "proj-mxwnot1o-obzz",
+        "projectId": "proj-mxx47ruk-6150",
         "channels": [
           "产品社区（Reddit / HN / 少数派）",
           "开发者 SEO 长尾页",
           "MCP/插件目录分发"
         ]
       },
-      "status": "PENDING",
-      "createdAt": "2026-12-21T02:28:53.389Z",
-      "note": "此项需人工确认。引擎不会自动执行资金支出、对外发布或数据处理。"
+      "status": "APPROVED",
+      "createdAt": "2026-12-21T10:18:20.764Z",
+      "note": "用户批准：「对外发布先别删」。已上架爱发电 ¥100 商品并发布公开落地页。",
+      "approvedAt": "2026-12-21T10:42:52.726Z"
     }
   ],
-  "safety": "No payment, signing, or publishing actions were performed. All gated for human approval."
+  "safety": "No payment, signing, or publishing actions were performed. All gated for human approval.",
+  "publishedAt": "2026-12-21T10:42:52.726Z"
 }
