@@ -1,0 +1,274 @@
+{
+  "generatedAt": "2026-12-21T09:45:00+08:00",
+  "description": "实时机会情报库。signal/source/evidence 来自真实联网调研（2026-12）；评分参数 demand/skillFit/competition/speed/risk/startupCost 为基于情报的推断值，用于相对排序，非事实数据。",
+  "scoringDisclaimer": "评分是启发式推断（1-10，startupCost 为美元），用于机会相对排序，不构成投资建议。",
+  "sources": [
+    {
+      "id": "src-opc-niches",
+      "title": "2026年底最适合一人公司切入的5个低竞争AI微产品赛道",
+      "url": "https://chinaopc.com/article/five-low-competition-ai-micro-product-niches-late-2026",
+      "publisher": "中国创客OPC社区",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "src-aiknow-mcp",
+      "title": "有趣点子 · 2026-12-13 · MCP 服务器开发",
+      "url": "https://aiknow.org.cn/ideas/2026-12-13.html",
+      "publisher": "AIKnow",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "src-opc-mrr",
+      "title": "一个人如何靠AI智能体把垂类SaaS做到月收5万美元？2026独立开发者运营拆解",
+      "url": "https://chinaopc.com/article/solo-founder-vertical-saas-50k-mrr-ai-agents-2026",
+      "publisher": "中国创客OPC社区",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "src-aiknow-archive",
+      "title": "有趣点子档案（199 期，含 AI 装机/调试、n8n/Dify 模板等）",
+      "url": "http://aiknow.org.cn/ideas",
+      "publisher": "AIKnow",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "src-juexing-samples",
+      "title": "站在2026年底，我们到底该用AI赚什么钱？",
+      "url": "https://www.jxxy.net/ai/articles/ai-goge-17-ai-money-samples-yiren-open-day-2126638563340988553",
+      "publisher": "觉醒学院",
+      "date": "2026-12"
+    },
+    {
+      "id": "src-openweights",
+      "title": "开放权重的 12 月拐点能不能赚钱",
+      "url": "https://guijiagi.com/posts/2026-12-02-092-open-weight-turning-point-money",
+      "publisher": "硅基AGI",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "src-trustmrr",
+      "title": "Best Micro SaaS Ideas for Solopreneurs (Dec 2026): Ideas With Verified MRR",
+      "url": "https://superframeworks.com/articles/best-micro-saas-ideas-solopreneurs",
+      "publisher": "Superframeworks（引用 TrustMRR / Stripe / Paddle 支付验证数据）",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "src-ideaproof",
+      "title": "Micro SaaS Ideas 2026: 50 Picks With Pricing & Build Cost",
+      "url": "https://ideaproof.io/lists/micro-saas-ideas",
+      "publisher": "IdeaProof",
+      "date": "2026-12"
+    },
+    {
+      "id": "src-zixungou",
+      "title": "AI 资讯 NO.071（notis.ai / GETebook.ai 单人项目 MRR）",
+      "url": "https://zixungou.com/news?category=business",
+      "publisher": "资讯狗（引用 TrustMRR / The AI Receipts）",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "src-yeyulingfeng",
+      "title": "2026独立开发方向、标杆案例与收入数据",
+      "url": "https://www.yeyulingfeng.com/a/1749308.html",
+      "publisher": "夜雨聆风",
+      "date": "2026-12"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "intel-vertical-mcp",
+      "title": "垂直行业 MCP Server（飞书/Notion/Salesforce 方向）",
+      "category": "开发者工具",
+      "demand": 8, "skillFit": 10, "competition": 5, "speed": 8, "risk": 2,
+      "startupCost": 50,
+      "keywords": ["mcp", "飞书", "salesforce", "agent", "连接器"],
+      "signal": "MCP 于 2025-12 捐赠给 Linux Foundation 成为共享标准；单 MCP 现实定价 1-10k/月，付费方是公司软件预算或实施乙方打包交付。目标客户是 10-50 人 SaaS 研发负责人与 CRM 实施工作室。",
+      "evidence": "单 MCP 1-10k/月是合理的现实区间；MVP 首周只做 OAuth 最小服务器 + 两个只读工具。",
+      "sourceId": "src-aiknow-mcp",
+      "evidenceDate": "2026-12-13",
+      "extraSources": ["src-ideaproof"]
+    },
+    {
+      "id": "intel-aeo-geo",
+      "title": "AI 搜索可见性（AEO/GEO）监测与优化工具",
+      "category": "B2B SaaS",
+      "demand": 9, "skillFit": 8, "competition": 6, "speed": 7, "risk": 3,
+      "startupCost": 100,
+      "keywords": ["aeo", "geo", "seo", "chatgpt", "搜索可见性"],
+      "signal": "RankAI 以 155 个订阅做到 $56,533 MRR（约 $365/订阅/月，Stripe 数据 2026-07-30）；AEO Engine 达 $189,412 MRR（2026-12-17），Rank Prompt $55,787 MRR。卖的是「被 AI 搜索引用」这一结果，高客单价、几百个 B2B 客户即可成立。",
+      "evidence": "AEO Engine $189,412 MRR（较 10 月 $156,562 增长）；RankAI $56,533 MRR / 155 订阅。",
+      "sourceId": "src-trustmrr",
+      "evidenceDate": "2026-12-17",
+      "extraSources": []
+    },
+    {
+      "id": "intel-llm-gateway",
+      "title": "LLM 网关：路由、计量与成本可观测",
+      "category": "开发者工具",
+      "demand": 8, "skillFit": 10, "competition": 7, "speed": 7, "risk": 2,
+      "startupCost": 85,
+      "keywords": ["llm", "gateway", "token", "成本", "可观测"],
+      "signal": "LLM Gateway（开源 LLM 路由与计量网关，2025-05 成立）累计收入超 $1,000,116，MRR $78,764（Stripe 数据 2026-09-07）。给 AI 建工具的人卖铲子，技术型创始人匹配度高，但赛道已有玩家。",
+      "evidence": "LLM Gateway passed $1,000,116 all-time revenue and showed $78,764 MRR (Stripe data last updated September 7, 2026).",
+      "sourceId": "src-trustmrr",
+      "evidenceDate": "2026-12-17",
+      "extraSources": []
+    },
+    {
+      "id": "intel-n8n-templates",
+      "title": "n8n / Dify 工作流模板贩售",
+      "category": "数字产品",
+      "demand": 7, "skillFit": 9, "competition": 6, "speed": 9, "risk": 1,
+      "startupCost": 30,
+      "keywords": ["n8n", "dify", "模板", "工作流", "被动收入"],
+      "signal": "把 AI 工作流从一次性服务变成可重复销售的标准化产品，目标用户明确落在运营与产品团队；小红书爆文生成、抖音脚本、客服机器人需求频繁出现。",
+      "evidence": "2026-12-12 条目：n8n/Dify 模板贩售排第 3 位，把一次性服务变成可重复销售的标准化产品。",
+      "sourceId": "src-aiknow-archive",
+      "evidenceDate": "2026-12-12",
+      "extraSources": []
+    },
+    {
+      "id": "intel-bid-precheck",
+      "title": "招投标文件与资质合规预审助手",
+      "category": "垂直行业工具",
+      "demand": 8, "skillFit": 7, "competition": 4, "speed": 7, "risk": 3,
+      "startupCost": 150,
+      "keywords": ["招投标", "标书", "合规", "资质", "B端"],
+      "signal": "中小工程/软件/制造企业最怕漏盖章、资质过期、偏离关键条款导致废标；结构化规则 + 大模型交叉比对的标书预审微工具，按次或按年订阅，老板愿意买单。",
+      "evidence": "2026 年底验证出真实付费意愿、适合一人公司 2 周出 MVP 的方向之一。",
+      "sourceId": "src-opc-niches",
+      "evidenceDate": "2026-12-07",
+      "extraSources": []
+    },
+    {
+      "id": "intel-export-qc-docs",
+      "title": "外贸工厂多语种质检报告与说明书生成器",
+      "category": "垂直行业工具",
+      "demand": 7, "skillFit": 8, "competition": 4, "speed": 7, "risk": 3,
+      "startupCost": 120,
+      "keywords": ["外贸", "质检", "多语种", "OCR", "文档"],
+      "signal": "长三角/珠三角数十万中小外贸工厂需把中文检验单、BOM 表、产品参数转成符合欧美/东盟/中东规范的英文、德文、阿拉伯语 PDF；OCR + 固定版式模板，复购极稳。",
+      "evidence": "来源文章列为 2026 年底 5 个低竞争 AI 微产品赛道之一，强调复购稳定。",
+      "sourceId": "src-opc-niches",
+      "evidenceDate": "2026-12-07",
+      "extraSources": []
+    },
+    {
+      "id": "intel-sop-agent",
+      "title": "私有 SOP 知识库 + 员工陪练 Agent",
+      "category": "B2B SaaS",
+      "demand": 8, "skillFit": 8, "competition": 5, "speed": 6, "risk": 4,
+      "startupCost": 100,
+      "keywords": ["知识库", "rag", "培训", "陪练", "托管"],
+      "signal": "连锁门店、教培机构、代理记账公司人员流动大，新人培训耗时；把散落的聊天记录与 Word 手册整理成可查可考的私有知识库，按门店数收托管月费，是一人公司现金牛。",
+      "evidence": "来源文章列为 5 个低竞争赛道之一；另有案例：本地知识库搭建首单别超 1.5 万，用低价换案例和转介绍。",
+      "sourceId": "src-opc-niches",
+      "evidenceDate": "2026-12-07",
+      "extraSources": ["src-aiknow-archive"]
+    },
+    {
+      "id": "intel-review-insight",
+      "title": "电商差评情绪归因与自动合规回复",
+      "category": "B2B SaaS",
+      "demand": 7, "skillFit": 8, "competition": 6, "speed": 7, "risk": 3,
+      "startupCost": 80,
+      "keywords": ["电商", "差评", "情绪分析", "客服", "合规"],
+      "signal": "每周自动汇总跨平台差评原因（包装破损/物流延迟/尺码偏差）并生成改进清单的轻量化分析工具，比单纯生成客套回复更能打动运营负责人。",
+      "evidence": "来源文章列为 2026 年底 5 个低竞争 AI 微产品赛道之一。",
+      "sourceId": "src-opc-niches",
+      "evidenceDate": "2026-12-07",
+      "extraSources": []
+    },
+    {
+      "id": "intel-change-monitor",
+      "title": "细分行业招采/政策/竞品变更订阅监测",
+      "category": "信息订阅",
+      "demand": 7, "skillFit": 8, "competition": 4, "speed": 6, "risk": 7,
+      "startupCost": 120,
+      "keywords": ["监测", "政策", "竞品", "爬虫", "订阅"],
+      "signal": "医疗器械、环保认证、跨境税务、地方算力补贴等高频变动领域，用自动化爬虫 + 大模型摘要每天推送结构化预警简报，做高客单价 B2B 信息订阅。",
+      "evidence": "来源文章列为 5 个低竞争赛道之一，但涉及爬虫合规，风险评分高。",
+      "sourceId": "src-opc-niches",
+      "evidenceDate": "2026-12-07",
+      "extraSources": []
+    },
+    {
+      "id": "intel-whatsapp-task",
+      "title": "聊天应用内语音笔记转任务助手（WhatsApp 类）",
+      "category": "消费级工具",
+      "demand": 8, "skillFit": 8, "competition": 6, "speed": 7, "risk": 4,
+      "startupCost": 100,
+      "keywords": ["whatsapp", "语音", "任务", "单人公司", "mrr"],
+      "signal": "瑞士单人创始人 Flo 的 notis.ai 在 WhatsApp 内把语音笔记转成任务与更新，TrustMRR 2026-12-03 显示 $13.2k MRR、417 活跃订阅、约 1.7 万用户。",
+      "evidence": "notis.ai 单人 WhatsApp AI 助手达 13.2k MRR（TrustMRR, 2026-12-03）。",
+      "sourceId": "src-zixungou",
+      "evidenceDate": "2026-12-03",
+      "extraSources": []
+    },
+    {
+      "id": "intel-ebook-gen",
+      "title": "AI 电子书生成器（主题 → 大纲 → 章节 → PDF/EPUB）",
+      "category": "内容工具",
+      "demand": 7, "skillFit": 8, "competition": 8, "speed": 7, "risk": 2,
+      "startupCost": 80,
+      "keywords": ["电子书", "ai写作", "pdf", "epub", "单人"],
+      "signal": "罗马尼亚单人创始人用 Claude Code 打造 GETebook.ai，输入主题即生成大纲章节封面并导出多格式；Stripe 验证截至 2026-11-30 MRR 约 $12.9k、270 订阅。",
+      "evidence": "GETebook.ai MRR 约 1.29 万美元，活跃订阅 270 个（TrustMRR/Stripe, 2026-12-02）。",
+      "sourceId": "src-zixungou",
+      "evidenceDate": "2026-12-03",
+      "extraSources": []
+    },
+    {
+      "id": "intel-ai-install-service",
+      "title": "AI 装机 / 调试服务（开箱能跑模型）",
+      "category": "服务",
+      "demand": 6, "skillFit": 7, "competition": 5, "speed": 10, "risk": 2,
+      "startupCost": 20,
+      "keywords": ["装机", "调试", "本地模型", "交付", "服务"],
+      "signal": "卖的不是硬件，而是「开箱能跑模型」的交付能力；单价 1–3k 毛利、启动成本近乎为零，靠口碑滚动。",
+      "evidence": "AIKnow 2026-12-15 条目：单价 1–3k 毛利，启动成本近乎为零。",
+      "sourceId": "src-aiknow-archive",
+      "evidenceDate": "2026-12-15",
+      "extraSources": []
+    },
+    {
+      "id": "intel-fde-ecom",
+      "title": "电商/供应链 AI 陪跑（FDE 前哨部署）",
+      "category": "咨询服务",
+      "demand": 8, "skillFit": 7, "competition": 3, "speed": 6, "risk": 5,
+      "startupCost": 50,
+      "keywords": ["fde", "电商", "供应链", "陪跑", "客单价"],
+      "signal": "一人一个半月接下 4 家企业，帮某家电旗舰店每天 9 点前自动抓取 18 个入口、44 张报表完成 150 项防错拆解，已收十几万预付款；客单价最高但交付极重、人力被锁住。",
+      "evidence": "觉醒学院案例：已收十几万预付款，同时陷入一人做不过来的甜蜜烦恼。",
+      "sourceId": "src-juexing-samples",
+      "evidenceDate": "2026-12",
+      "extraSources": []
+    },
+    {
+      "id": "intel-chatgpt-app",
+      "title": "ChatGPT 垂直工作流 App（Apps SDK）",
+      "category": "平台生态",
+      "demand": 8, "skillFit": 9, "competition": 4, "speed": 7, "risk": 4,
+      "startupCost": 300,
+      "keywords": ["chatgpt", "apps sdk", "插件", "分发", "垂直"],
+      "signal": "OpenAI 于 2025-10 推出 Apps SDK，为小开发者打开新分发渠道；做某一职业重复动作的垂直 App（如装修预算、教案起草、租约检查），用户在已有提问入口发现它。",
+      "evidence": "IdeaProof 列为 2026 年 Top 1 micro SaaS 创意；启动成本 $500–$3,000（估计）。",
+      "sourceId": "src-ideaproof",
+      "evidenceDate": "2026-12",
+      "extraSources": []
+    },
+    {
+      "id": "intel-site-monitor",
+      "title": "代运营机构网站监控与品牌状态报告",
+      "category": "开发者工具",
+      "demand": 7, "skillFit": 9, "competition": 7, "speed": 8, "risk": 2,
+      "startupCost": 60,
+      "keywords": ["监控", "ssl", "uptime", "agency", "状态报告"],
+      "signal": "为 web agency 监控其代管客户网站的 uptime、SSL 过期、域名续期与失效表单，并生成带品牌的状态报告发给客户——机构愿意为避免客户投诉付费。",
+      "evidence": "IdeaProof 2026 Micro SaaS 创意列表条目。",
+      "sourceId": "src-ideaproof",
+      "evidenceDate": "2026-12",
+      "extraSources": []
+    }
+  ]
+}

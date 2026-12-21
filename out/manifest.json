@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-21T01:55:37.934Z",
+  "cycles": 2,
+  "intelSource": "搜索=cache，情报库=15 条",
+  "siteCount": 2,
+  "sites": [
+    {
+      "dir": "sites/01-垂直行业-mcp-server-飞书-notion-salesforce-方向",
+      "title": "垂直行业 MCP Server（飞书/Notion/Salesforce 方向）",
+      "score": 25.4,
+      "stage": "awaiting_human_approval",
+      "source": "AIKnow",
+      "payment": "CONFIG_REQUIRED",
+      "publish": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "dir": "sites/02-n8n-dify-工作流模板贩售",
+      "title": "n8n / Dify 工作流模板贩售",
+      "score": 24.36,
+      "stage": "awaiting_human_approval",
+      "source": "AIKnow",
+      "payment": "CONFIG_REQUIRED",
+      "publish": "PENDING_HUMAN_APPROVAL"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "appr-mxwmi1bt-7v3l",
+      "type": "publish",
+      "reason": "对外发布「垂直行业 MCP Server（飞书/Notion/Salesforce 方向）」并注册分发渠道",
+      "payload": {
+        "projectId": "proj-mxwmi1bs-l5v0",
+        "channels": [
+          "产品社区（Reddit / HN / 少数派）",
+          "开发者 SEO 长尾页",
+          "MCP/插件目录分发"
+        ]
+      },
+      "status": "PENDING",
+      "createdAt": "2026-12-21T01:55:37.913Z",
+      "note": "此项需人工确认。引擎不会自动执行资金支出、对外发布或数据处理。"
+    },
+    {
+      "id": "appr-mxwmi1bt-i5co",
+      "type": "publish",
+      "reason": "对外发布「n8n / Dify 工作流模板贩售」并注册分发渠道",
+      "payload": {
+        "projectId": "proj-mxwmi1bt-ouo9",
+        "channels": [
+          "产品社区（Reddit / HN / 少数派）",
+          "开发者 SEO 长尾页",
+          "MCP/插件目录分发"
+        ]
+      },
+      "status": "PENDING",
+      "createdAt": "2026-12-21T01:55:37.913Z",
+      "note": "此项需人工确认。引擎不会自动执行资金支出、对外发布或数据处理。"
+    }
+  ],
+  "safety": "No payment, signing, or publishing actions were performed. All gated for human approval."
+}

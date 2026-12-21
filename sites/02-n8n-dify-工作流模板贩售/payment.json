@@ -1,0 +1,48 @@
+{
+  "product": "n8n / Dify 工作流模板贩售",
+  "priceUSD": 19,
+  "currency": "USD",
+  "status": "CONFIG_REQUIRED_HUMAN_ACTION",
+  "note": "Agent 不能代持收款账户。选择以下任一 MoR/代征平台，用你自己的实名账户创建产品后，把链接填入 checkoutUrl。",
+  "recommended": [
+    {
+      "platform": "Lemon Squeezy",
+      "门槛": "个人身份证/护照",
+      "fee": "5% + $0.50",
+      "settlement": "净额 30 天",
+      "webhook": true
+    },
+    {
+      "platform": "Creem",
+      "门槛": "个人即可",
+      "fee": "约 5% + 固定费",
+      "settlement": "每周",
+      "webhook": true
+    },
+    {
+      "platform": "面包多",
+      "门槛": "仅需身份证",
+      "fee": "3%~5%",
+      "settlement": "T+3~T+7",
+      "webhook": true
+    },
+    {
+      "platform": "爱发电",
+      "门槛": "仅需身份证",
+      "fee": "6%",
+      "settlement": "T+15",
+      "webhook": true
+    }
+  ],
+  "checkoutUrl": null,
+  "webhook": {
+    "required": true,
+    "checks": [
+      "HMAC-SHA256 签名校验",
+      "transaction_id 幂等去重",
+      "实付金额校验"
+    ],
+    "template": "见 skills/indie-developer-payment-compliance-advisor/templates/payment-webhook-verify.ts"
+  },
+  "warning": "禁止使用任何\"免签挂机/短信监听\"方案——会导致微信/支付宝账户被永久风控或承担法律责任。"
+}
