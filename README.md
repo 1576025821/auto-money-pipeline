@@ -1,6 +1,14 @@
 # AutoMoney Pipeline
 
-一套跑在 GitHub 上的**全自动流水线**：定时发现机会 → 多 Agent 立项 → 自动生成落地页 → 自动生成收款配置 → 自动部署。**资金、签约、发布、数据四类动作永远停在人工审批关卡**——这是刻意设计、不可关闭的安全边界。
+一套**全自动流水线**：定时发现机会 → 多 Agent 立项 → 自动生成落地页 → 自动生成收款配置 → 自动部署 → 收款自动发卡密。**资金、签约、发布、数据四类动作永远停在人工审批关卡**——这是刻意设计、不可关闭的安全边界。
+
+> 🆕 **本地全自动已就绪**：不依赖 GitHub Actions，零依赖在本机跑完整流程。
+> 立刻上手见 **[LOCAL_START.md](./LOCAL_START.md)**（30 秒跑通）；收款账户怎么开见 **[收款账号开通指南.md](./收款账号开通指南.md)**。
+> ```bash
+> node local/check-config.mjs      # 配置自检
+> node local/daemon.mjs --once     # 立即跑一次
+> node local/dashboard.mjs         # 控制台 http://localhost:8787
+> ```
 
 ## 它能自动做什么
 
@@ -30,7 +38,17 @@ auto-money-pipeline/
 ├── out/
 │   ├── manifest.json                       # 部署清单 + 审批关卡
 │   └── state.json                          # 完整状态快照
-└── SETUP.md                                # 配置指南
+├── local/                                  # 🆕 本地全自动套件（零依赖）
+│   ├── check-config.mjs                    #   配置自检
+│   ├── daemon.mjs                          #   定时守护进程（替代 GitHub Actions）
+│   ├── deploy.mjs                          #   自动部署（Cloudflare / 本地）
+│   ├── dashboard.mjs                       #   可视化控制台
+│   ├── webhook-server.mjs                  #   收款验签 + 发卡密
+│   └── lib/                                #   env / verify / license 三个零依赖库
+├── .env.example                            # 环境变量模板
+├── LOCAL_START.md                          # 🆕 本地启动说明
+├── 收款账号开通指南.md                      # 🆕 四个平台开通步骤
+└── SETUP.md                                # GitHub Actions 配置指南
 ```
 
 ## 本地运行

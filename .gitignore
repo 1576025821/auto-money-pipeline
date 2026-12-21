@@ -1,2 +1,9 @@
 node_modules/
+.env
 out/state.json
+out/daemon.log
+out/daemon-status.json
+out/orders.json
+out/license-keys.json
+out/deployments.json
+local/lib/*.db
