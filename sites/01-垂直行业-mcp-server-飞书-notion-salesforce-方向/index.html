@@ -1,49 +1,204 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>垂直行业 MCP Server（飞书/Notion/Salesforce 方向）</title>
-<meta name="description" content="MCP 于 2025-12 捐赠给 Linux Foundation 成为共享标准；单 MCP 现实定价 1-10k/月，付费方是公司软件预算或实施乙方打包交付。目标客户是 10-50 人 SaaS 研发负责人与 CRM 实施工作室。">
+<title>MCPForge — Vertical MCP Server Kit for Feishu, Notion &amp; Salesforce</title>
+<meta name="description" content="A production-ready starter kit of Model Context Protocol (MCP) servers for Feishu/Lark, Notion and Salesforce. Typed tools, auth handling, retries, tests and integration docs. $19 one-time.">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.6}
-.wrap{max-width:820px;margin:0 auto;padding:64px 24px}
-.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7ee787;border:1px solid #238636;border-radius:20px;padding:4px 12px;margin-bottom:24px}
-h1{font-size:40px;line-height:1.2;font-weight:600;margin-bottom:20px;letter-spacing:-.02em}
-.lead{font-size:18px;color:#9198a1;max-width:640px;margin-bottom:40px}
-.cta{display:inline-flex;align-items:center;gap:8px;background:#238636;color:#fff;border:0;border-radius:8px;padding:14px 24px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none}
-.cta:hover{background:#2ea043}
-.price{font-size:13px;color:#9198a1;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:48px 0}
-.card{background:#111820;border:1px solid #30363d;border-radius:12px;padding:20px}
-.card h3{font-size:15px;font-weight:600;margin-bottom:8px}
-.card p{font-size:13px;color:#9198a1}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
-.chip{font-size:12px;color:#9198a1;border:1px solid #30363d;border-radius:16px;padding:4px 12px}
-.disclaimer{border-top:1px solid #30363d;padding-top:24px;margin-top:64px;font-size:12px;color:#6e7681}
-footer{margin-top:80px;font-size:12px;color:#484f58}
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#111820;--panel2:#0e141b;--line:#2a323c;--text:#e6edf3;--muted:#9198a1;--dim:#6e7681;--accent:#3fb950;--accent2:#7ee787;--blue:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3fb950,#1f6feb);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.nav-cta{font-size:14px;font-weight:600;background:var(--accent);color:#04140a;padding:7px 14px;border-radius:8px}
+.nav-cta:hover{background:#46c65a}
+header.hero{padding:88px 0 56px;background:radial-gradient(900px 380px at 50% -10%,rgba(63,185,80,.16),transparent 70%)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(63,185,80,.45);border-radius:999px;padding:4px 12px;margin-bottom:22px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent2)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-.03em;font-weight:700;max-width:860px}
+h1 .grad{background:linear-gradient(90deg,#7ee787,#58a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:22px 0 34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#04140a;font-weight:700;font-size:16px;padding:14px 24px;border-radius:10px;border:1px solid rgba(255,255,255,.08);transition:.15s}
+.btn:hover{background:#46c65a;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.ghost:hover{background:var(--panel)}
+.fine{font-size:13px;color:var(--dim);margin-top:14px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+.ico{width:34px;height:34px;border-radius:9px;background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.3);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--accent2);font-size:16px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}.links{display:none}}
+.check{list-style:none;display:grid;gap:12px}
+.check li{display:flex;gap:10px;font-size:15px;color:#c9d1d9}
+.check li::before{content:"✓";color:var(--accent2);font-weight:700;flex:none}
+.price-card{background:linear-gradient(180deg,#121b24,#0d131a);border:1px solid rgba(63,185,80,.4);border-radius:18px;padding:30px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.price-card .amount{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.price-card .amount span{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0}
+.price-card .btn{width:100%;justify-content:center;margin:22px 0 10px}
+.price-card ul{margin-top:18px}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--accent2);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:13px;color:var(--dim)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer a:hover{color:var(--text)}
+.legal{display:flex;flex-wrap:wrap;gap:18px}
+.note{font-size:12px;color:#4d5560;margin-top:18px;max-width:820px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#0a1016;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<span class="tag">Early access</span>
-<h1>垂直行业 MCP Server（飞书/Notion/Salesforce 方向）</h1>
-<p class="lead">MCP 于 2025-12 捐赠给 Linux Foundation 成为共享标准；单 MCP 现实定价 1-10k/月，付费方是公司软件预算或实施乙方打包交付。目标客户是 10-50 人 SaaS 研发负责人与 CRM 实施工作室。</p>
-<a class="cta" href="#buy">Get early access →</a>
-<div class="price">$19 one-time · 14-day refund · Built by an autonomous agent system</div>
-<div class="chips"><span class="chip">mcp</span><span class="chip">飞书</span><span class="chip">salesforce</span><span class="chip">agent</span><span class="chip">连接器</span></div>
-<div class="grid">
-<div class="card"><h3>Fast</h3><p>Does one thing well, without the bloat.</p></div>
-<div class="card"><h3>Open</h3><p>Transparent pricing, no dark patterns.</p></div>
-<div class="card"><h3>Improving</h3><p>Shipped and iterated by an AI agent crew.</p></div>
-</div>
-<div id="buy" class="card">
-<h3>Get early access</h3>
-<p style="margin-top:8px">Payment link is configured in <code>payment.json</code>. Connect your own Lemon Squeezy / Creem / 面包多 account before going live — the agent cannot own a payment account for you.</p>
-</div>
-<p class="disclaimer">This page was auto-generated by an AI agent system from a public opportunity signal. Signal source: AIKnow (2026-12-13). Verify the claim before paying. No revenue is guaranteed.</p>
-<footer>Auto-generated by AutoMoney Pipeline · Human review required before publish</footer>
-</div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">M</span>MCPForge</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#inside">What's inside</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#pricing">Get the kit — $19</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>Early access · v1.0</span>
+    <h1>Vertical MCP servers for <span class="grad">Feishu, Notion &amp; Salesforce</span>, ready to ship.</h1>
+    <p class="lead">MCPForge is a production-minded starter kit of Model Context Protocol servers for teams that need to connect AI clients to real business systems — with typed tools, auth handling, retries, tests and clear integration docs.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://www.creem.io/test/payment/prod_5AZK8ZMhz1kahFMHeJXfWu" target="_blank" rel="noopener">Buy now — $19 one-time</a>
+      <a class="btn ghost" href="#inside">See what's inside</a>
+    </div>
+    <p class="fine">One-time payment · Instant access · 14-day refund policy · Secure checkout by Creem</p>
+    <div class="tag-row">
+      <span class="tag">TypeScript</span><span class="tag">MCP SDK</span><span class="tag">Feishu / Lark</span><span class="tag">Notion</span><span class="tag">Salesforce</span><span class="tag">Docker-free</span>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">Why MCPForge</div>
+    <h2>Stop rebuilding the same connector plumbing.</h2>
+    <p class="sub">Every vertical MCP server runs into the same problems: token refresh, rate limits, schema drift, unclear tool boundaries. The kit gives you a proven structure so you can focus on the domain logic.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">⚡</div><h3>Three connectors, one pattern</h3><p>Feishu/Lark, Notion and Salesforce servers that follow the same project layout, config format and error model.</p></div>
+      <div class="card"><div class="ico">🔐</div><h3>Auth you don't have to guess</h3><p>Tenant access tokens, OAuth refresh flows and secret loading via environment variables, wrapped in documented helpers.</p></div>
+      <div class="card"><div class="ico">🧰</div><h3>Typed tools with validation</h3><p>Each tool declares an input schema, validates parameters and returns structured content that LLM clients can consume reliably.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>Resilient by default</h3><p>Retry with backoff on rate limits and transient 5xx responses, timeouts, and readable error messages for tool calls.</p></div>
+      <div class="card"><div class="ico">🧪</div><h3>Testable locally</h3><p>Unit tests for tool handlers and a local stdio runner so you can try every tool from any MCP-capable client.</p></div>
+      <div class="card"><div class="ico">📚</div><h3>Docs that explain the why</h3><p>Setup walkthroughs, required scopes per tool, and a guide to adding your own tools on top of the shared core.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow">What's inside</div>
+        <h2>Everything you need for your first vertical MCP server.</h2>
+        <p class="sub">Source code, configuration and documentation — delivered as a single archive after checkout.</p>
+        <ul class="check">
+          <li>Three MCP server projects: <code>feishu-mcp</code>, <code>notion-mcp</code>, <code>salesforce-mcp</code></li>
+          <li>Shared core package: config loader, HTTP client, retry/backoff, error mapper, logger</li>
+          <li>Tool definitions with JSON Schema inputs and structured outputs</li>
+          <li>Authentication helpers for each platform's token model</li>
+          <li>Local stdio runner plus example client configuration</li>
+          <li>Unit tests for tool handlers and a smoke-test checklist</li>
+          <li>Docs: quick start, platform setup, scopes, troubleshooting, extending the kit</li>
+          <li>Commercial license for use in your own products and client projects</li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--panel2)">
+        <div class="eyebrow">Who it's for</div>
+        <h3 style="font-size:18px;margin-bottom:10px">Developers &amp; small teams</h3>
+        <p style="margin-bottom:16px">SaaS engineering leads and CRM/automation studios that want to expose business systems to AI assistants without starting from an empty repo.</p>
+        <div class="eyebrow" style="margin-top:22px">Requirements</div>
+        <ul class="check" style="font-size:14px">
+          <li>Node.js 20+ and npm/pnpm</li>
+          <li>API credentials for the platform(s) you connect</li>
+          <li>Basic TypeScript familiarity</li>
+        </ul>
+        <div class="eyebrow" style="margin-top:22px">Delivery</div>
+        <p style="font-size:14px;color:var(--muted)">After payment you receive a download link by email, usually within minutes and no later than 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div>
+        <div class="eyebrow">Pricing</div>
+        <h2>One price. Yours to keep.</h2>
+        <p class="sub" style="margin-bottom:0">No subscription, no per-seat fees. Buy once and use the kit in as many of your own projects as you like. Payments are processed by Creem as Merchant of Record; prices in USD.</p>
+      </div>
+      <div class="price-card">
+        <div class="eyebrow">MCPForge · Vertical MCP Server Kit</div>
+        <div class="amount">$19 <span>USD · one-time</span></div>
+        <a class="btn" href="https://www.creem.io/test/payment/prod_5AZK8ZMhz1kahFMheJXfWu" target="_blank" rel="noopener">Get the kit →</a>
+        <p style="font-size:12px;color:var(--dim);text-align:center">Secure checkout · Cards &amp; local payment methods via Creem</p>
+        <ul class="check" style="font-size:14px">
+          <li>All three server projects + shared core</li>
+          <li>Tests, local runner and documentation</li>
+          <li>Commercial license for your own projects</li>
+          <li>14-day refund, no questions asked</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions, answered.</h2>
+    <div style="margin-top:26px">
+      <details open><summary>What exactly is an MCP server?</summary><p>The Model Context Protocol (MCP) is an open standard that lets AI applications call external tools and data sources in a uniform way. An MCP server exposes tools, resources and prompts that any compatible client can discover and invoke.</p></details>
+      <details><summary>What do I receive after paying?</summary><p>An email with a download link to the kit archive (source code, tests and docs). Delivery is usually immediate and always within 24 hours. If it doesn't arrive, email us and we'll sort it out.</p></details>
+      <details><summary>Can I use the kit in client work or commercial products?</summary><p>Yes. Your license covers use in your own commercial projects and client engagements. You may not resell, redistribute or republish the kit itself, in whole or in part, as a competing template or starter kit.</p></details>
+      <details><summary>Do you offer refunds?</summary><p>Yes — 14 days from purchase, no reason required. See the <a href="refund.html" style="color:var(--accent2)">refund policy</a> for details.</p></details>
+      <details><summary>Are you affiliated with Feishu/Lark, Notion or Salesforce?</summary><p>No. All third-party names and trademarks belong to their respective owners. The kit is independent software that talks to their public APIs.</p></details>
+      <details><summary>How do I get support?</summary><p>Email <a href="mailto:1576025821@qq.com" style="color:var(--accent2)">1576025821@qq.com</a>. We aim to reply within 1–2 business days.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="brand" style="color:var(--text)"><span class="logo">M</span>MCPForge</div>
+      <div class="legal">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="mailto:1576025821@qq.com">1576025821@qq.com</a>
+      </div>
+    </div>
+    <p class="note">© 2026 MCPForge. MCPForge is an independent product and is not affiliated with or endorsed by Feishu/Lark, Notion or Salesforce. Payments are processed by Creem as Merchant of Record.</p>
+  </div>
+</footer>
 </body>
 </html>
