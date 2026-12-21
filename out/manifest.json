@@ -1,46 +1,40 @@
 {
-  "generatedAt": "2026-12-21T10:51:12.834Z",
+  "generatedAt": "2026-12-21T13:32:32.173Z",
   "cycles": 1,
   "intelSource": "搜索=cache，情报库=15 条",
   "siteCount": 1,
   "sites": [
     {
-      "dir": "sites/01-ai-应用安全审计服务-提示注入-越狱红队测试",
-      "title": "AI 应用安全审计服务（提示注入/越狱红队测试）",
-      "score": 22.2,
-      "stage": "PUBLISHED",
+      "dir": "sites/01-垂直行业-mcp-server-飞书-notion-salesforce-方向",
+      "title": "垂直行业 MCP Server（飞书/Notion/Salesforce 方向）",
+      "score": 25.4,
+      "stage": "awaiting_human_approval",
       "source": null,
-      "payment": "LIVE_CNY_199",
-      "publish": "PUBLISHED_WORKBUDDY_SITES"
+      "payment": "CONFIG_REQUIRED",
+      "publish": "PENDING_HUMAN_APPROVAL"
     }
   ],
   "approvals": [
     {
-      "id": "appr-mxx5mssg-yn9i",
+      "id": "appr-mxxbe9el-0i30",
       "type": "publish",
-      "reason": "对外发布「AI 应用安全审计服务（提示注入/越狱红队测试）」并注册分发渠道",
+      "reason": "对外发布「垂直行业 MCP Server（飞书/Notion/Salesforce 方向）」并注册分发渠道",
       "payload": {
-        "projectId": "proj-mxx5hbar-9h2l",
+        "projectId": "proj-mxxb8l7e-tgxz",
         "channels": [
-          "内容营销：在知乎、微信公众号、InfoQ、FreeBuf、安全客发布AI安全审计方法论与OWASP LLM Top 10解读系列文章，文末引导预约沙箱演示",
-          "开发者社区：在GitHub开源一个仅针对自建沙箱的提示注入测试样例库与报告模板，引流至付费服务；在V2EX、掘金、CSDN发布技术实践帖",
-          "行业垂直渠道：向金融、医疗行业IT媒体与CIO社群投稿合规采购视角的AI安全测评指南；参加本地网络安全沙龙与行业会议做主题分享",
-          "搜索与SEO：围绕'prompt injection 测试''LLM安全审计''OWASP LLM Top 10 合规'等关键词建设落地页与案例库，承接自然搜索流量",
-          "合作伙伴：与云服务商、AI应用开发外包团队、律所合规顾问建立转介绍机制，按成交项目给予合规的分佣或互推",
-          "私域运营：通过免费沙箱试用沉淀企业微信社群，定期直播沙箱红队演示与整改报告拆解，转化团队版订阅"
+          "GitHub 与开发者文档站：发布 MCP 连接器示例、快速开始、合成数据模板和 README 导流",
+          "飞书/Notion/Salesforce 开发者社区、应用市场、插件目录与 API 文档 SEO 内容",
+          "MCP 标准社区、AI Agent 开发者社群、掘金/SegmentFault/Stack Overflow 技术问答",
+          "LinkedIn、即刻、X 等面向 SaaS 研发负责人、CRM 实施团队和企业软件采购决策人的内容分发",
+          "CRM 实施商、系统集成商、SaaS 服务商联合渠道与打包交付合作",
+          "线上 webinar、黑客松、企业软件架构评审会、开发者 Meetup",
+          "技术博客与 SEO：围绕 MCP、飞书连接器、Notion 知识库接入、Salesforce Agent 工具、合规安全配置等关键词"
         ]
       },
-      "status": "APPROVED",
-      "createdAt": "2026-12-21T10:51:12.832Z",
+      "status": "PENDING",
+      "createdAt": "2026-12-21T13:32:32.157Z",
       "note": "此项需人工确认。引擎不会自动执行资金支出、对外发布或数据处理。"
     }
   ],
-  "safety": "No payment, signing, or publishing actions were performed. All gated for human approval.",
-  "published": {
-    "site": "sites/01-ai-应用安全审计服务-提示注入-越狱红队测试",
-    "url": "https://ai-security-kit.app.workbuddy.host/",
-    "checkoutUrl": "https://afdian.com/item/cea88560fd3911f1860452540083324c",
-    "price": "¥199",
-    "at": "2026-12-21T20:22:00+08:00"
-  }
+  "safety": "No payment, signing, or publishing actions were performed. All gated for human approval."
 }

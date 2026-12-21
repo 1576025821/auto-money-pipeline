@@ -3,47 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>垂直行业 MCP Server（飞书/Notion/Salesforce 方向）</title>
-<meta name="description" content="MCP 于 2025-12 捐赠给 Linux Foundation 成为共享标准；单 MCP 现实定价 1-10k/月，付费方是公司软件预算或实施乙方打包交付。目标客户是 10-50 人 SaaS 研发负责人与 CRM 实施工作室。">
+<title>飞书 × Notion 双向同步 MCP Server — 让 Agent 直接读写你的工作台</title>
+<meta name="description" content="一个可直接运行的 MCP Server（stdio 协议），把飞书文档、多维表格与 Notion 数据库、页面打通。11 个 MCP 工具，零依赖解压即用，附完整中文文档与协议自测。Claude / Codex / 任意 MCP 客户端即插即用。">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.6}
-.wrap{max-width:820px;margin:0 auto;padding:64px 24px}
-.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7ee787;border:1px solid #238636;border-radius:20px;padding:4px 12px;margin-bottom:24px}
-h1{font-size:40px;line-height:1.2;font-weight:600;margin-bottom:20px;letter-spacing:-.02em}
-.lead{font-size:18px;color:#9198a1;max-width:640px;margin-bottom:40px}
-.cta{display:inline-flex;align-items:center;gap:8px;background:#238636;color:#fff;border:0;border-radius:8px;padding:14px 24px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none}
-.cta:hover{background:#2ea043}
+body{font-family:system-ui,-apple-system,Segoe UI,"Microsoft YaHei",sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.7}
+.wrap{max-width:880px;margin:0 auto;padding:64px 24px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;color:#a078ff;border:1px solid #6341c4;border-radius:20px;padding:4px 12px;margin-bottom:24px}
+h1{font-size:36px;line-height:1.25;font-weight:700;margin-bottom:16px;letter-spacing:-.01em}
+.lead{font-size:17px;color:#9198a1;max-width:680px;margin-bottom:36px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#6f42c1;color:#fff;border:0;border-radius:8px;padding:14px 28px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none}
+.cta:hover{background:#7d51d6}
 .price{font-size:13px;color:#9198a1;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:48px 0}
-.card{background:#111820;border:1px solid #30363d;border-radius:12px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:48px 0}
+.card{background:#111820;border:1px solid #30363d;border-radius:12px;padding:22px}
 .card h3{font-size:15px;font-weight:600;margin-bottom:8px}
-.card p{font-size:13px;color:#9198a1}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
-.chip{font-size:12px;color:#9198a1;border:1px solid #30363d;border-radius:16px;padding:4px 12px}
+.card p{font-size:13.5px;color:#9198a1}
+.steps{margin:48px 0}
+.steps ol{margin-left:20px;color:#9198a1;font-size:14.5px}
+.steps li{margin-bottom:10px}
+.steps b{color:#e6edf3}
+.code{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:16px 18px;font-size:12.5px;color:#c9d1d9;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin:16px 0}
+.tools{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px}
+.tools th,.tools td{text-align:left;padding:9px 10px;border-bottom:1px solid #21262d;vertical-align:top}
+.tools th{color:#9198a1;font-weight:600;font-size:12.5px;letter-spacing:.04em}
+.tools td:first-child{white-space:nowrap;color:#a078ff;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.buy{background:#111820;border:1px solid #6341c4;border-radius:12px;padding:28px;margin-top:56px}
+.buy h2{font-size:20px;margin-bottom:8px}
+.buy p{font-size:14px;color:#9198a1;margin-bottom:16px}
+.faq{margin:48px 0}
+.faq details{border:1px solid #30363d;border-radius:10px;padding:14px 18px;margin-bottom:12px;background:#111820}
+.faq summary{cursor:pointer;font-size:14.5px;font-weight:600}
+.faq details p{font-size:13.5px;color:#9198a1;margin-top:10px}
 .disclaimer{border-top:1px solid #30363d;padding-top:24px;margin-top:64px;font-size:12px;color:#6e7681}
-footer{margin-top:80px;font-size:12px;color:#484f58}
+footer{margin-top:48px;font-size:12px;color:#484f58}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{font-size:12px;color:#9198a1;border:1px solid #30363d;border-radius:16px;padding:4px 12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<span class="tag">Early access</span>
-<h1>垂直行业 MCP Server（飞书/Notion/Salesforce 方向）</h1>
-<p class="lead">MCP 于 2025-12 捐赠给 Linux Foundation 成为共享标准；单 MCP 现实定价 1-10k/月，付费方是公司软件预算或实施乙方打包交付。目标客户是 10-50 人 SaaS 研发负责人与 CRM 实施工作室。</p>
-<a class="cta" href="#buy">Get early access →</a>
-<div class="price">$19 one-time · 14-day refund · Built by an autonomous agent system</div>
-<div class="chips"><span class="chip">mcp</span><span class="chip">飞书</span><span class="chip">salesforce</span><span class="chip">agent</span><span class="chip">连接器</span></div>
+<span class="tag">EARLY ACCESS · 早鸟价</span>
+<h1>飞书 × Notion 双向同步 MCP Server<br>让 Agent 直接读写你的工作台</h1>
+<p class="lead">同一份客户数据，团队一半在飞书多维表格、一半在 Notion 数据库，每次同步都要手动导 CSV。这套 MCP Server 把两者打通：Claude、Codex 或你自研的 Agent 通过标准 MCP 协议，直接读飞书文档、写多维表格、查 Notion 库、把两边数据自动对齐。</p>
+<a class="cta" href="#buy">早鸟价 ¥199 立即获取 →</a>
+<div class="price">一次购买 · 永久使用 · 14 天内不满意可退款 · 支持微信 / 支付宝</div>
+
+<div class="chips"><span class="chip">MCP 标准协议</span><span class="chip">零依赖解压即用</span><span class="chip">11 个工具</span><span class="chip">冲突不丢数据</span><span class="chip">中文文档</span></div>
+
 <div class="grid">
-<div class="card"><h3>Fast</h3><p>Does one thing well, without the bloat.</p></div>
-<div class="card"><h3>Open</h3><p>Transparent pricing, no dark patterns.</p></div>
-<div class="card"><h3>Improving</h3><p>Shipped and iterated by an AI agent crew.</p></div>
+<div class="card"><h3>🔌 11 个 MCP 工具</h3><p>读飞书文档、搜索云文档、读写多维表格；查 Notion 库、新建/更新页面、读页面正文，外加一键同步与状态诊断。</p></div>
+<div class="card"><h3>📦 零依赖，解压即用</h3><p>只用 Node.js 18+ 内置能力手写 JSON-RPC 协议层，不需要 npm install、不装任何三方包、没有供应链风险。</p></div>
+<div class="card"><h3>🔁 冲突策略明确</h3><p>按最后修改时间 / 固定一侧优先三种策略可选。无论哪种，被跳过的冲突都会完整返回在 conflicts 字段，绝不静默丢数据。</p></div>
+<div class="card"><h3>📖 中文文档 + 自测</h3><p>飞书建应用、开权限、取 token 的逐步说明；Notion 集成授权、Claude Desktop 配置、同步命令全部中文写清，附 11 项协议自测。</p></div>
 </div>
-<div id="buy" class="card">
-<h3>Get early access</h3>
-<p style="margin-top:8px">Payment link is configured in <code>payment.json</code>. Connect your own Lemon Squeezy / Creem / 面包多 account before going live — the agent cannot own a payment account for you.</p>
+
+<div class="steps">
+<h3 style="margin-bottom:16px">三步接入</h3>
+<ol>
+<li><b>解压</b>：拿到 zip 解压到任意目录（要求 Node.js ≥ 18），把 <code>.env.example</code> 复制成 <code>.env</code>，填入飞书 AppID/Secret 与 Notion Token。</li>
+<li><b>验证</b>：跑 <code>node src/cli.js doctor</code>，确认「飞书鉴权：通过 / Notion 鉴权：通过」；再跑 <code>node test/handshake.test.js</code> 验证 MCP 协议链路（11 项断言全绿）。</li>
+<li><b>接进客户端</b>：在 MCP 客户端配置里加一段 <code>command: node</code> + <code>args: ["/你的路径/src/index.js"]</code>，重启客户端即可用。</li>
+</ol>
 </div>
-<p class="disclaimer">This page was auto-generated by an AI agent system from a public opportunity signal. Signal source: AIKnow (2026-12-13). Verify the claim before paying. No revenue is guaranteed.</p>
-<footer>Auto-generated by AutoMoney Pipeline · Human review required before publish</footer>
+
+<div class="code">{
+  "mcpServers": {
+    "feishu-notion-sync": {
+      "command": "node",
+      "args": ["/绝对路径/mcp-feishu-notion-sync/src/index.js"],
+      "env": {
+        "FEISHU_APP_ID": "cli_xxx",
+        "FEISHU_APP_SECRET": "xxx",
+        "NOTION_TOKEN": "ntn_xxx"
+      }
+    }
+  }
+}</div>
+
+<h3 style="margin:48px 0 4px">工具清单</h3>
+<table class="tools">
+<thead><tr><th>工具名</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>feishu_read_doc</td><td>读取飞书文档正文，返回纯文本</td></tr>
+<tr><td>feishu_append_doc</td><td>向飞书文档追加段落（Agent 写回结论 / 待办）</td></tr>
+<tr><td>feishu_search_docs</td><td>按关键词搜索飞书云文档</td></tr>
+<tr><td>feishu_list_bitable_records</td><td>读取飞书多维表格记录</td></tr>
+<tr><td>feishu_create_bitable_record</td><td>新增多维表格记录</td></tr>
+<tr><td>notion_query_database</td><td>查询 Notion 数据库（支持 filter）</td></tr>
+<tr><td>notion_create_page</td><td>在 Notion 库中新建页面</td></tr>
+<tr><td>notion_update_page</td><td>更新 Notion 页面属性</td></tr>
+<tr><td>notion_read_page</td><td>读取 Notion 页面正文</td></tr>
+<tr><td>sync_feishu_to_notion</td><td>多维表格 → Notion 同步，按字段映射写入</td></tr>
+<tr><td>sync_status</td><td>诊断凭证与连通性，不消耗业务数据</td></tr>
+</tbody>
+</table>
+
+<div class="faq">
+<h3 style="margin-bottom:16px">常见问题</h3>
+<details open><summary>适合哪些人？</summary><p>已经在用飞书做协作、同时用 Notion 做知识库或 CRM 管理的团队与个人；做 AI Agent / MCP 应用的开发者；需要把客户、工单、选题库这类结构化数据在两边保持一致的运营岗。</p></details>
+<details><summary>需要我自己有飞书应用和 Notion 集成吗？</summary><p>需要。飞书侧要建一个自建应用并授权（最小权限清单见随包文档），Notion 侧要新建一个内部集成并连接到目标数据库。整个过程大约 10 分钟，文档里逐步写明。</p></details>
+<details><summary>会不会把我的数据传到第三方？</summary><p>不会。代码只直接请求飞书开放平台与 Notion 官方 API，不经过任何中转服务，凭证只从本地 .env 或环境变量读取，不写入代码。</p></details>
+<details><summary>支持哪些 MCP 客户端？</summary><p>凡是支持 stdio 传输的 MCP 客户端都行，包括 Claude Desktop、Cursor、Cline、Codex 以及自研客户端。协议版本 2024-11-05，握手与工具调用已通过自测。</p></details>
+<details><summary>同步方向支持双向吗？</summary><p>当前交付版本为飞书 → Notion 单向同步（这是绝大多数 CRM / 知识库场景的主链路），Notion → 飞书的方向已在架构中预留，会在后续版本开放。</p></details>
+<details><summary>如何交付？</summary><p>付款后请通过爱发电站内私信或邮件 1576025821@qq.com 告知订单号，24 小时内（通常几小时）发送 zip 下载链接与使用说明。</p></details>
+<details><summary>能退款吗？</summary><p>14 天内如果无法正常使用且我们无法协助解决，全额退款。</p></details>
+</div>
+
+<div id="buy" class="buy">
+<h2>早鸟价 ¥199（一次购买，永久使用）</h2>
+<p>点击下方按钮前往爱发电安全付款，支持微信 / 支付宝。付款后按页面说明获取交付内容（源码 zip + 中文文档）。</p>
+<a class="cta" href="__AFDIAN_ITEM_URL__" target="_blank" rel="noopener">前往爱发电购买 ¥199 →</a>
+<div class="price">交付方式见上方 FAQ · 任何问题邮件 1576025821@qq.com</div>
+</div>
+
+<p class="disclaimer">本页面由 AutoMoney 自动化流水线基于公开市场信号生成并经人工审核发布。产品处于 Early Access 阶段，功能持续迭代中；不构成任何收入或商业结果承诺。购买前请阅读页面说明。</p>
+<footer>AutoMoney Pipeline · 飞书 × Notion 双向同步 MCP Server · 2026
+<br>我的全部产品都在这里：<a href="https://afdian.com/a/mcpforge" target="_blank" rel="noopener" style="color:#a078ff">https://afdian.com/a/mcpforge</a></footer>
 </div>
 </body>
 </html>

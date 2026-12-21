@@ -1,0 +1,31 @@
+{
+  "name": "mcp-feishu-notion-sync",
+  "version": "1.0.0",
+  "description": "飞书 × Notion 双向同步 MCP Server：把飞书文档/多维表格与 Notion 数据库/页面打通，供 Claude / Codex / 自研 Agent 通过 MCP 直接读写",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "mcp-feishu-notion-sync": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "doctor": "node src/cli.js doctor",
+    "sync": "node src/cli.js sync",
+    "test": "node test/handshake.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "feishu",
+    "lark",
+    "notion",
+    "sync",
+    "crm",
+    "agent"
+  ],
+  "dependencies": {},
+  "license": "MIT"
+}

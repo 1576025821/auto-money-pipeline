@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  mcp-feishu-notion-sync:
+    build: .
+    container_name: mcp-feishu-notion-sync
+    # stdio 模式下由 MCP 客户端拉起；此处也支持常驻 + 定时同步
+    command: node src/index.js
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - CONFLICT_STRATEGY=newer_wins
+    volumes:
+      - ./logs:/app/logs
+    # stdio 服务无需暴露端口，如需定时同步可改用 cli.js sync 的 cron
