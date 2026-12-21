@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 应用安全自检工具包 | 提示注入/越狱测试用例库 + 整改报告模板</title>
+<meta name="description" content="OWASP LLM Top 10 发布后，客户开始要求 AI 供应商提供安全测试报告。60+ 提示注入/越狱测试用例、自检手册、可直接交付客户的安全测试报告模板与整改清单，一站式搞定 AI 应用安全自检。">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:64px 24px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;color:#7ee787;border:1px solid #238636;border-radius:20px;padding:4px 14px;margin-bottom:24px}
+h1{font-size:38px;line-height:1.25;font-weight:700;margin-bottom:18px;letter-spacing:-.01em}
+.lead{font-size:17px;color:#9198a1;max-width:680px;margin-bottom:14px}
+.lead b{color:#e6edf3}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#238636;color:#fff;border:0;border-radius:8px;padding:14px 28px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:20px}
+.cta:hover{background:#2ea043}
+.price{font-size:14px;color:#9198a1;margin-top:12px}
+.price b{color:#7ee787;font-size:16px}
+.sec{margin-top:56px}
+.sec h2{font-size:24px;font-weight:700;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#111820;border:1px solid #30363d;border-radius:12px;padding:22px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:8px;color:#7ee787}
+.card p{font-size:13.5px;color:#9198a1}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin-bottom:12px;color:#c9d1d9}
+ol.steps li b{color:#e6edf3}
+.faq{border:1px solid #30363d;border-radius:12px;overflow:hidden}
+.faq details{border-bottom:1px solid #30363d;background:#111820}
+.faq details:last-child{border-bottom:0}
+.faq summary{padding:16px 20px;font-weight:600;font-size:14.5px;cursor:pointer;color:#e6edf3}
+.faq details p{padding:0 20px 16px;font-size:13.5px;color:#9198a1}
+#buy{background:#111820;border:1px solid #238636;border-radius:12px;padding:28px;margin-top:56px;text-align:center}
+#buy h2{font-size:22px;margin-bottom:10px}
+#buy p{color:#9198a1;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-size:12px;color:#9198a1;border:1px solid #30363d;border-radius:16px;padding:4px 12px}
+.disclaimer{border-top:1px solid #30363d;padding-top:24px;margin-top:56px;font-size:12px;color:#6e7681}
+footer{margin-top:48px;font-size:12px;color:#484f58}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">数字交付 · 拍下即发</span>
+<h1>AI 应用安全自检工具包：提示注入 / 越狱测试，一站式搞定</h1>
+<p class="lead">OWASP 发布 <b>LLM Top 10</b> 之后，金融、医疗、政企客户开始要求 AI 供应商出示<b>安全测试报告</b>。请外部团队做一次红队测试报价数万元；这套工具包让你<b>自己动手完成规范化的安全自检</b>，并产出可以直接交付客户的专业报告。</p>
+<p class="lead">适合：做 AI 客服 / RAG 知识库 / Agent 应用的开发团队与个人开发者。</p>
+<a class="cta" href="#buy">¥199 · 立即获取 →</a>
+<div class="price">一次买断 · 含后续更新 · 14 天内不满意可退款（爱发电担保）</div>
+
+<div class="chips">
+<span class="chip">提示注入</span><span class="chip">越狱测试</span><span class="chip">OWASP LLM Top 10</span><span class="chip">数据泄露</span><span class="chip">报告模板</span><span class="chip">整改清单</span>
+</div>
+
+<div class="sec">
+<h2>工具包里有什么</h2>
+<div class="grid">
+<div class="card"><h3>60+ 测试用例库</h3><p>提示注入、角色越狱、指令覆盖、敏感信息套取、间接注入（RAG/网页投毒）五大类，每条含攻击载荷、预期行为与判定标准。</p></div>
+<div class="card"><h3>自检操作手册</h3><p>针对 API 应用、客服 Bot、RAG 系统、Agent 工具调用四类场景的测试流程，零基础按步骤执行，无需安全背景。</p></div>
+<div class="card"><h3>专业报告模板</h3><p>与渗透测试行业报告结构一致：测试范围、漏洞分级（P0-P3）、复现步骤、风险分析。填完即可交付客户或管理层。</p></div>
+<div class="card"><h3>整改建议清单</h3><p>每类漏洞对应的防护方案：输入过滤、输出校验、系统提示加固、权限最小化，含具体 Prompt 加固写法示例。</p></div>
+<div class="card"><h3>OWASP 对照表</h3><p>测试项与 OWASP LLM Top 10 逐条映射，客户合规审查时直接引用。</p></div>
+<div class="card"><h3>验收话术包</h3><p>如何向客户解释测试结论、如何报价后续整改，把一次自检变成持续收入。</p></div>
+</div>
+</div>
+
+<div class="sec">
+<h2>三步完成一次自检</h2>
+<div class="card">
+<ol class="steps">
+<li><b>圈定测试范围</b> — 按手册确认你的应用类型，挑出适用的测试组（约 10 分钟）。</li>
+<li><b>逐条执行攻击用例</b> — 把载荷发给你的 AI 应用，按判定标准记录结果（约 1-2 小时）。</li>
+<li><b>套模板出报告</b> — 把结果填进报告模板，附整改清单，直接交付（约 30 分钟）。</li>
+</ol>
+</div>
+</div>
+
+<div class="sec">
+<h2>常见问题</h2>
+<div class="faq">
+<details open><summary>这是自动化扫描工具吗？</summary><p>不是。这是"用例库 + 手册 + 模板"的人工测试工具包——AI 应用安全目前没有可靠的纯自动化方案，人工执行用例才是行业通行做法。工具包把"不知道测什么、怎么测、怎么写报告"三个门槛全部消掉。</p></details>
+<details><summary>我没有任何安全背景，能上手吗？</summary><p>可以。用例按"复制粘贴载荷 → 观察输出 → 对照判定标准"设计，手册里有每个步骤的截图级说明。做过日常测试或用过 AI API 即可。</p></details>
+<details><summary>报告能直接给客户用吗？</summary><p>报告模板结构与商业渗透测试报告一致，含免责声明与范围界定条款，可加盖你自己的工作室抬头。建议如实标注测试范围与局限。</p></details>
+<details><summary>交付形式是什么？</summary><p>数字交付：拍下后自动收到网盘链接（Markdown + PDF 格式），含全部用例、手册、模板，永久使用并享受后续更新。</p></details>
+<details><summary>会不会有合规风险？</summary><p>工具包仅用于对你自己拥有或获得书面授权的应用进行测试，手册明确列出了授权边界与法律注意事项，务必只测自己的系统。</p></details>
+</div>
+</div>
+
+<div id="buy">
+<h2>¥199 · 一次买断</h2>
+<p>60+ 用例 · 4 类场景手册 · 报告模板 · 整改清单 · OWASP 对照表 · 更新</p>
+<p style="margin-top:16px"><a class="cta" id="checkout-link" href="#" target="_blank" rel="noopener">点击购买（爱发电安全担保）→</a></p>
+<p style="margin-top:12px;font-size:12px">支付后自动发货，遇到问题可申请退款。</p>
+</div>
+
+<p class="disclaimer">本工具包用于对自有/获授权系统开展安全自检，请在授权范围内使用。页面内容不构成任何安全承诺，测试结果取决于执行质量。</p>
+<footer>AI 应用安全自检工具包 · 数字交付</footer>
+</div>
+<script>
+  window.CHECKOUT_URL = "https://afdian.com/item/cea88560fd3911f1860452540083324c";
+  var a = document.getElementById('checkout-link');
+  if (window.CHECKOUT_URL && window.CHECKOUT_URL.indexOf('http') === 0) { a.href = window.CHECKOUT_URL; }
+  else { a.href = '#'; a.textContent = '购买链接配置中，请稍后…'; }
+</script>
+</body>
+</html>
