@@ -1,8 +1,8 @@
 {
-  "product": "飞书 × Notion 双向同步 MCP Server（源码包 + 中文文档）",
-  "priceUSD": null,
-  "currency": "CNY",
-  "status": "LIVE",
+  "product": "垂直行业 MCP Server（飞书/Notion/Salesforce 方向）",
+  "priceUSD": 19,
+  "currency": "USD",
+  "status": "CONFIG_REQUIRED_HUMAN_ACTION",
   "note": "Agent 不能代持收款账户。选择以下任一 MoR/代征平台，用你自己的实名账户创建产品后，把链接填入 checkoutUrl。",
   "recommended": [
     {
@@ -27,15 +27,14 @@
       "webhook": true
     },
     {
-      "platform": "爱发电（已启用）",
+      "platform": "爱发电",
       "门槛": "仅需身份证",
       "fee": "6%",
       "settlement": "T+15",
-      "webhook": true,
-      "status": "已配置"
+      "webhook": true
     }
   ],
-  "checkoutUrl": "https://afdian.com/a/mcpforge",
+  "checkoutUrl": null,
   "webhook": {
     "required": true,
     "checks": [
@@ -45,13 +44,5 @@
     ],
     "template": "见 skills/indie-developer-payment-compliance-advisor/templates/payment-webhook-verify.ts"
   },
-  "warning": "禁止使用任何\"免签挂机/短信监听\"方案——会导致微信/支付宝账户被永久风控或承担法律责任。",
-  "priceCNY": 199,
-  "checkoutNote": "爱发电店铺页选择商品「飞书 × Notion 双向同步 MCP Server｜11 个工具·零依赖·Claude/Codex 即插即用」（标准版 ¥199）下单；付款后按商品说明获取 zip 下载链接。",
-  "landingPage": "https://mcp-feishu-notion-sync.app.workbuddy.host/?sharecode=3BKZYVQXMK",
-  "deployedAt": "2026-12-21T14:56:12.592Z",
-  "mbdProductUrl": "https://mbd.pub/o/bread/mbd-YZaZl5ltbQ%3D%3D",
-  "mbdProductId": "1165349",
-  "mbdPublishedAt": "2026-12-21T16:02:01.697Z",
-  "mbdShopHome": "https://mbd.pub/o/mcpforge/work"
+  "warning": "禁止使用任何\"免签挂机/短信监听\"方案——会导致微信/支付宝账户被永久风控或承担法律责任。"
 }
