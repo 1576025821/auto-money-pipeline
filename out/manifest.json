@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:27:01.114Z",
+  "generatedAt": "2026-12-24T06:36:51.670Z",
   "cycles": 1,
   "intelSource": "搜索=cache，情报库=15 条",
   "siteCount": 1,
@@ -16,11 +16,11 @@
   ],
   "approvals": [
     {
-      "id": "appr-mxzr2qux-sihx",
+      "id": "appr-my16v979-z8eg",
       "type": "publish",
       "reason": "对外发布「垂直行业 MCP Server（飞书/Notion/Salesforce 方向）」并注册分发渠道",
       "payload": {
-        "projectId": "proj-mxzr2qux-u1r5",
+        "projectId": "proj-my16v979-o4ch",
         "channels": [
           "产品社区（Reddit / HN / 少数派）",
           "开发者 SEO 长尾页",
@@ -28,7 +28,7 @@
         ]
       },
       "status": "PENDING",
-      "createdAt": "2026-12-23T06:27:01.113Z",
+      "createdAt": "2026-12-24T06:36:51.669Z",
       "note": "此项需人工确认。引擎不会自动执行资金支出、对外发布或数据处理。"
     }
   ],
